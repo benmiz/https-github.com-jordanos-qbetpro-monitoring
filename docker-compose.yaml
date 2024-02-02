@@ -1,8 +1,9 @@
 version: "3.8"
 
 networks:
-  monitoring:
-    driver: bridge
+  qbetpro-api_qbet-network:
+    name: qbetpro-api_qbet-network
+    external: true
 
 volumes:
   prometheus-data:
@@ -23,7 +24,7 @@ services:
       - prometheus-data:/prometheus
     restart: unless-stopped
     networks:
-      - monitoring
+      - qbetpro-api_qbet-network
   grafana:
     image: grafana/grafana-oss:latest
     container_name: grafana
@@ -33,7 +34,7 @@ services:
       - grafana-data:/var/lib/grafana
     restart: unless-stopped
     networks:
-      - monitoring
+      - qbetpro-api_qbet-network
   node_exporter:
     image: quay.io/prometheus/node-exporter:v1.5.0
     container_name: node_exporter
@@ -43,7 +44,7 @@ services:
     volumes:
       - /:/host:ro,rslave
     networks:
-      - monitoring
+      - qbetpro-api_qbet-network
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.47.0
     container_name: cadvisor
@@ -56,7 +57,7 @@ services:
       - /var/lib/docker/:/var/lib/docker:ro
       - /dev/disk/:/dev/disk:ro
     networks:
-      - monitoring
+      - qbetpro-api_qbet-network
     devices:
       - /dev/kmsg
     privileged: true
