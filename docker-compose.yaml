@@ -35,9 +35,9 @@ services:
     restart: unless-stopped
     networks:
       - qbetpro-api_qbet-network
-  node_exporter:
+  node-exporter:
     image: quay.io/prometheus/node-exporter:v1.5.0
-    container_name: node_exporter
+    container_name: node-exporter
     command: "--path.rootfs=/host"
     pid: host
     restart: unless-stopped
